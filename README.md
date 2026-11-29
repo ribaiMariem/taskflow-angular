@@ -1,59 +1,73 @@
-# DevoirTp
+# 📋 TaskFlow — Application de Gestion des Tâches (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
+**TaskFlow** est une application web moderne et réactive de gestion de tâches quotidiennes développée avec **Angular** (architecture Standalone) et **TypeScript**. Elle permet d'organiser ses priorités, de filtrer ses tâches selon leur avancement et de suivre des statistiques en temps réel.
 
-## Development server
+> 🎓 Projet réalisé dans le cadre de l'atelier *Framework Côté Client (Angular)* — 2ème année Licence en Développement des Systèmes d'Information (DSI), **ISET de Jendouba**.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
+## ✨ Fonctionnalités principales
+
+* **Tableau de bord statistique en temps réel :** Affichage dynamique du nombre total de tâches, des tâches en attente et des tâches terminées.
+* **Création de tâches avec validation :** Formulaire réactif (`FormsModule` / `ngModel`) permettant de définir un titre (obligatoire), une date limite (obligatoire), un niveau de priorité (*Faible*, *Moyenne*, *Élevée*) et une description facultative.
+* **Gestion de l'état :** Basculement instantané entre les statuts *En attente* et *Terminée* avec mise à jour visuelle de la carte.
+* **Filtrage dynamique :** Affichage ciblé des tâches (*Toutes*, *En attente*, *Terminées*).
+* **Suppression sécurisée :** Demande de confirmation avant la suppression définitive d'une tâche.
+
+---
+
+## 🏗️ Architecture du projet
+
+L'application est découpée en composants **Standalone** indépendants communiquant via `@Input` et `@Output` :
+
+```text
+src/app/
+├── models/
+│   └── task.model.ts              # Interface TypeScript définissant le modèle Task
+├── components/
+│   ├── stats-bar/                 # Indicateurs statistiques (@Input)
+│   ├── task-form/                 # Formulaire d'ajout et validation (@Output)
+│   ├── task-filter/               # Barre de filtrage par état (@Input / @Output)
+│   └── task-card/                 # Carte d'affichage d'une tâche (@Input / @Output + @switch)
+├── app.ts                         # Composant racine (gestion de l'état global)
+├── app.html
+└── app.css
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🛠️ Technologies utilisées
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+* **Framework :** Angular (Standalone Components, Control Flow `@if`, `@for`, `@switch`)
+* **Langage :** TypeScript
+* **Structure & Style :** HTML5, CSS3 (CSS Grid, Flexbox, design responsive)
+* **Formulaires :** `FormsModule` (Two-Way Data Binding avec `[(ngModel)]`)
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Installation et exécution en local
 
-```bash
-ng generate --help
-```
+1. **Cloner le dépôt :**
+   ```bash
+   git clone https://github.com
+   cd taskflow-angular
+   ```
 
-## Building
+2. **Installer les dépendances :**
+   ```bash
+   npm install
+   ```
 
-To build the project run:
+3. **Lancer le serveur de développement :**
+   ```bash
+   ng serve
+   ```
 
-```bash
-ng build
-```
+4. Ouvrir le navigateur à l'adresse : **`http://localhost:4200/`**
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 👩‍💻 Auteure
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Mariem Ribai**  
+Étudiante en 2ème année Développement des Systèmes d'Information (DSI) — ISET de Jendouba
