@@ -1,0 +1,37 @@
+<div class="form-card">
+  <h2>Nouvelle Tâche</h2>
+
+  @if (erreur) {
+    <div class="alert-error">⚠️ {{ erreur }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="grid-inputs">
+      <div class="field">
+        <label for="titre">Titre *</label>
+        <input id="titre" type="text" name="titre" [(ngModel)]="titre" placeholder="Ex: Finir le TP Angular" />
+      </div>
+
+      <div class="field">
+        <label for="dateLimite">Date limite *</label>
+        <input id="dateLimite" type="date" name="dateLimite" [(ngModel)]="dateLimite" />
+      </div>
+
+      <div class="field">
+        <label for="priorite">Priorité *</label>
+        <select id="priorite" name="priorite" [(ngModel)]="priorite">
+          <option value="Faible">Faible</option>
+          <option value="Moyenne">Moyenne</option>
+          <option value="Élevée">Élevée</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="desc">Description (facultative)</label>
+      <textarea id="desc" name="desc" rows="2" [(ngModel)]="description" placeholder="Ajouter une note..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-add">+ Créer la tâche</button>
+  </form>
+</div>

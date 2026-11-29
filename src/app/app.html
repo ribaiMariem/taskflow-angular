@@ -1,0 +1,31 @@
+<div class="page">
+  <header class="hero">
+    <h1>TaskFlow <span class="badge-pro">Angular</span></h1>
+    <p>Organisez vos priorités et suivez votre avancement au quotidien</p>
+  </header>
+
+  <main class="container">
+    <app-stats-bar
+      [total]="totalTasks"
+      [pending]="pendingTasks"
+      [completed]="completedTasks" />
+
+    <app-task-form (taskCreated)="onAddTask($event)" />
+
+    <app-task-filter
+      [currentFilter]="filtreActif"
+      (filterChange)="filtreActif = $event" />
+
+    <div class="cards-grid">
+      @for (t of filteredTasks; track t.id) {
+        <app-task-card
+          [task]="t"
+          (toggle)="onToggleTask($event)"
+          (remove)="onDeleteTask($event)" />
+      } @empty {
+        <div class="empty-box">Aucune tâche disponible</div>
+      }
+    </div>
+  </main>
+</div>
+

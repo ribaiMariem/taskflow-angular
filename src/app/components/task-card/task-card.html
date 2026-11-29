@@ -1,0 +1,28 @@
+<div class="card" [class.done]="task.terminee">
+  <div class="card-top">
+    <h3>{{ task.titre }}</h3>
+
+    @switch (task.priorite) {
+      @case ('Élevée') { <span class="tag high">Élevée</span> }
+      @case ('Moyenne') { <span class="tag medium">Moyenne</span> }
+      @case ('Faible') { <span class="tag low">Faible</span> }
+    }
+  </div>
+
+  @if (task.description) {
+    <p class="desc">{{ task.description }}</p>
+  } 
+
+  <div class="info">
+    <span>📅 {{ task.dateLimite }}</span>
+    <span class="state">{{ task.terminee ? 'Terminée' : 'En attente' }}</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn-state" [class.undo]="task.terminee" (click)="toggle.emit(task.id)">
+      {{ task.terminee ? '↩ En attente' : '✓ Terminer' }}
+    </button>
+    <button class="btn-del" (click)="remove.emit(task.id)">🗑</button>
+  </div>
+</div>
+

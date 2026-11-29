@@ -1,0 +1,15 @@
+<div class="filter-wrapper">
+  <h2>Liste des tâches</h2>
+  <div class="pills">
+    <button [class.active]="currentFilter === 'toutes'" (click)="selectFilter('toutes')">
+      Toutes
+    </button>
+    <button [class.active]="currentFilter === 'attente'" (click)="selectFilter('attente')">
+      En attente
+    </button>
+    <button [class.active]="currentFilter === 'terminees'" (click)="selectFilter('terminees')">
+      Terminées
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 35%);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1e1b4b;
+}
+
+.badge-pro {
+  font-size: 0.85rem;
+  background: #6366f1;
+  color: white;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.hero p {
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+.container {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1.25rem;
+}
+
+.empty-box {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 16px;
+  color: #64748b;
+  border: 1.5px dashed #c7d2fe;
+}

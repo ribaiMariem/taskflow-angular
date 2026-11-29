@@ -1,0 +1,110 @@
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 1px solid #eef2ff;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card.done {
+  background: #f8fafc;
+  opacity: 0.85;
+}
+
+.card.done h3 {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #1e1b4b;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+}
+
+.tag.high   { background: #ffe4e6; color: #be123c; }
+.tag.medium { background: #fef3c7; color: #b45309; }
+.tag.low    { background: #dcfce7; color: #15803d; }
+
+.desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #64748b;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  margin-bottom: 0.9rem;
+}
+
+.state {
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-state {
+  flex: 1;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.btn-state:hover {
+  background: #e0e7ff;
+}
+
+.btn-state.undo {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.btn-del {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.btn-del:hover {
+  background: #fecdd3;
+}
